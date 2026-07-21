@@ -51,7 +51,7 @@ import java.util.Formatter;
 class Perceptron
 {
    private double w0, w1, w2, w3, w4, theta;
-   private final double n = 0.2;
+   private final double n = 0.6;
 
 
    private final int[][] X =
@@ -71,7 +71,7 @@ class Perceptron
        this.w2 = 0.3;
        this.w3 = 0.4;
        this.w4 = 0.7;
-       this.theta = 0.1;
+       this.theta = -0.5;
    }
 
 
@@ -88,8 +88,8 @@ class Perceptron
            flag = false;
 
 
-           System.out.println(String.format("%-6s %-6s %-6s %-6s %-6s %-6s %-6s %-6s %-6s %-6s %-6s %-6s %-6s %-6s %-6s %-6s %-6s %-6s",
-                   "w1", "w2", "w3", "w4", "θ", "X1", "X2", "X3", "X4", "a", "Y", "T", "n(T-Y)", "dw1", "dw2", "dw3", "dw4", "dθ"));
+           System.out.println(String.format("%-6s %-6s %-6s %-6s %-6s %-6s %-6s %-6s %-6s %-6s %-6s %-6s %-6s %-6s %-6s %-6s %-6s",
+                   "w1", "w2", "w3", "w4", "0", "X1", "X2", "X3", "X4", "a", "Y", "T", "n(T-Y)", "dw1", "dw2", "dw3", "dw4"));
 
 
            for (int i = 0; i < X.length; i++)
@@ -106,11 +106,11 @@ class Perceptron
                double dw2 = d * X[i][1];
                double dw3 = d * X[i][2];
                double dw4 = d * X[i][3];
-               double dTheta = d * theta;
+               //double dTheta = d * theta;
 
 
-               System.out.println(String.format("%-6.3f %-6.3f %-6.3f %-6.3f %-6.3f %-6d %-6d %-6d %-6d %-6.3f %-6d %-6d %-6.3f %-6.3f %-6.3f %-6.3f %-6.3f %-6.3f",
-                       w1, w2, w3, w4, theta, X[i][0], X[i][1], X[i][2], X[i][3], a, Y, T[i], d, dw1, dw2, dw3, dw4, dTheta));
+               System.out.println(String.format("%-6.3f %-6.3f %-6.3f %-6.3f %-6.3f %-6d %-6d %-6d %-6d %-6.3f %-6d %-6d %-6.3f %-6.3f %-6.3f %-6.3f %-6.3f",
+                       w1, w2, w3, w4, theta, X[i][0], X[i][1], X[i][2], X[i][3], a, Y, T[i], d, dw1, dw2, dw3, dw4));
 
 
                w1 += dw1;

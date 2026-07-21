@@ -10,8 +10,8 @@ class Main {
             //System.out.println("No " + i + " arg " + weights[i]);
         }
         double bias = 0.1;  //w0 bias якщо циклиться
-        double theta = 0.5;
-        double eta = 0.2;
+        double theta = -0.5;
+        double eta = 0.6;
         
         int[][] X =
            {
@@ -28,7 +28,7 @@ class Main {
         while (p < 100 && l < X.length) {
             //errorFlag = false;
             System.out.println("Epoch No " + p);
-            System.out.println(String.format("%-5s %-5s %-5s %-5s %-5s %-5s %-5s %-5s %-5s %-5s %-5s %-5s %-5s %-5s %-5s %-5s %-5s",
+            System.out.println(String.format("%-5s %-5s %-5s %-5s %-6s %-5s %-5s %-5s %-5s %-5s %-5s %-5s %-5s %-5s %-5s %-5s %-5s",
                    "w1", "w2", "w3", "w4", "O", "X1", "X2", "X3", "X4", "a", "Y", "T", "n(T-Y)", "dw1", "dw2", "dw3", "dw4"));
 
             p++;
@@ -49,7 +49,7 @@ class Main {
                 //System.out.println("Sum= " + sum + " y=" + yi);
                 
                 
-                double delta = t[i] - yi;
+                double delta = (t[i] - yi)*eta;
                 /*if (delta != 0) {
                     errorFlag = true;
                 }*/
@@ -59,13 +59,13 @@ class Main {
                 //double d_theta = delta * theta;
                 for(int j = 0; j < weights.length; j++) {
                     //System.out.println("OLD W No " + j + " arg " + weights[j]);
-                    delta_w[j] = eta * delta * X[i][j];
+                    delta_w[j] =  delta * X[i][j];
                     weights[j] += delta_w[j];
                     
                     //theta += d_theta;
                     //System.out.println("NEW W No " + j + " arg " + weights[j]);
                 }
-                System.out.println(String.format("%-5.2f %-5.2f %-5.2f %-5.2f %-5.2f %-5d %-5d %-5d %-5d %-5.2f %-5d %-5d %-5.2f %-5.2f %-5.2f %-5.2f %-5.2f",
+                System.out.println(String.format("%-5.2f %-5.2f %-5.2f %-5.2f %-6.2f %-5d %-5d %-5d %-5d %-5.2f %-5d %-5d %-5.2f %-5.2f %-5.2f %-5.2f %-5.2f",
                        weights[0], weights[1], weights[2], weights[3], theta, X[i][0], X[i][1], X[i][2], X[i][3], sum, yi, t[i], delta, delta_w[0], delta_w[1], delta_w[2], delta_w[3]));
                 if(yi == t[i]) l+=1;
                 if(l==16) break;
