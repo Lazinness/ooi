@@ -45,7 +45,6 @@ class Perceptron
     }
 }
 */
-import java.util.Formatter;
 
 
 class Perceptron
