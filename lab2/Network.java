@@ -64,7 +64,7 @@ private double[][] sigmoidDerivative(double[][] matrix) {
         return result;
     }
     public double[] forwardPass(double[] inputs) {
-        // Calculate hidden layer activations
+        //Calculate hidden layer activations
         double[] hiddenLayerActivations = new double[weights_Input_Hidden.length];
         for (int i = 0; i < hiddenLayerActivations.length; i++) {
             for (int j = 0; j < inputs.length; j++) {
@@ -99,7 +99,7 @@ private double[][] sigmoidDerivative(double[][] matrix) {
         return result;
     }
 
-    // Транспонування матриці (аналог .T у NumPy)
+    //Транспонування матриці (.T у NumPy)
     private double[][] transpose(double[][] matrix) {
         int rows = matrix.length;
         int cols = matrix[0].length;
@@ -113,7 +113,7 @@ private double[][] sigmoidDerivative(double[][] matrix) {
         return result;
     }
 
-    // Поелементне множення (Адамaрів добуток, аналог * у NumPy)
+    //Поелементне множення (* у NumPy)
     private double[][] multiplyElementwise(double[][] A, double[][] B) {
         int rows = A.length;
         int cols = A[0].length;
@@ -127,7 +127,7 @@ private double[][] sigmoidDerivative(double[][] matrix) {
         return result;
     }
 
-    // Віднімання матриць
+    //Віднімання матриць
     private double[][] subtract(double[][] A, double[][] B) {
         int rows = A.length;
         int cols = A[0].length;
@@ -141,7 +141,7 @@ private double[][] sigmoidDerivative(double[][] matrix) {
         return result;
     }
 
-    // Додавання матриць
+    //Додавання матриць
     private double[][] add(double[][] A, double[][] B) {
         int rows = A.length;
         int cols = A[0].length;
@@ -155,7 +155,7 @@ private double[][] sigmoidDerivative(double[][] matrix) {
         return result;
     }
 
-    // Множення матриці на скаляр (наприклад, на learning_rate)
+    //Множення матриці на скаляр 
     private double[][] multiplyByScalar(double[][] matrix, double scalar) {
         int rows = matrix.length;
         int cols = matrix[0].length;
@@ -169,7 +169,7 @@ private double[][] sigmoidDerivative(double[][] matrix) {
         return result;
     }
 
-    // Сума за стовпчиками (аналог np.sum(matrix, axis=0, keepdims=True))
+    //Сума за стовпчиками (np.sum(matrix, axis=0, keepdims=True))
     private double[][] sumAxis0(double[][] matrix) {
         int rows = matrix.length;
         int cols = matrix[0].length;
